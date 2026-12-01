@@ -1,0 +1,24 @@
+/* =========================================================
+   Part 2 – Selector Gym
+   Keep one challenge active at a time.
+   Comment out the other challenges while working.
+   ========================================================= */
+
+/* S1  All paragraphs (type selector) */
+p { background-color: yellow; }
+
+/*
+.intro { background-color: yellow; }                 /* S2 */
+.intro.highlight { background-color: yellow; }       /* S3 */
+#p6 { background-color: yellow; }                    /* S4 */
+li.highlight { background-color: yellow; }           /* S5 */
+li li { background-color: yellow; }                  /* S6 */
+h2 + p { background-color: yellow; }                 /* S7 */
+h2 ~ p { background-color: yellow; }                 /* S8 */
+a[href^="https"] { background-color: yellow; }       /* S9 */
+a[href$=".pdf"] { background-color: yellow; }        /* S10 */
+input[type="email"] { background-color: yellow; }    /* S11 */
+input:disabled { background-color: yellow; }         /* S12 */
+li:first-child { background-color: yellow; }         /* S13 */
+h2, #p6 { background-color: yellow; }                 /* S14 */
+*/

@@ -1,0 +1,371 @@
+/* =====================================================================
+  The Byte Café – Team stylesheet
+  Team members (Driver / Navigator):
+    1. __________________________   2. __________________________
+  Write your CSS in the sections below. Keep the comments!
+  Add a short comment above every rule explaining WHY you wrote it.
+  ===================================================================== */
+
+/* ---------- PART 4: Custom properties (colours, radius) ---------- */
+
+/* WHY: Shared variables keep the café palette and rounded corners consistent. */
+:root {
+  --brown: #5b3524;
+  --brown-dark: #352116;
+  --cream: #fff8ed;
+  --latte: #ead8bd;
+  --copper: #b96f3b;
+  --ink: #2c241f;
+  --muted: #75675d;
+  --white: #fff;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgb(53 33 22 / 10%);
+}
+
+/* ---------- PART 5: Box model reset ---------- */
+
+/* WHY: Including padding and borders in widths makes layouts easier to size. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* WHY: Removing default spacing gives the page a predictable starting point. */
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+/* WHY: Smooth scrolling makes section links feel more natural. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+
+/* WHY: A warm, readable base style suits the café theme and supports long text. */
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+/* WHY: Headings use the café's dark brown and clear spacing to establish hierarchy. */
+h1,
+h2,
+h3 {
+  color: var(--brown-dark);
+  line-height: 1.2;
+}
+
+/* WHY: Larger section headings make the page easier to scan. */
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin-bottom: 1rem;
+}
+
+/* WHY: Links remain recognizable while matching the palette. */
+a {
+  color: var(--copper);
+  text-underline-offset: 0.2em;
+}
+
+/* WHY: Hover feedback makes links easier to identify before clicking. */
+a:hover {
+  color: var(--brown-dark);
+}
+
+/* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+
+/* WHY: A sticky flex header keeps the brand and navigation available while scrolling. */
+header {
+  align-items: center;
+  background: var(--brown-dark);
+  color: var(--white);
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* WHY: Header headings inherit white text for contrast against the dark background. */
+header h1,
+header h2,
+header a {
+  color: var(--white);
+}
+
+/* ---------- PART 6 & 7: Navigation list ---------- */
+
+/* WHY: A horizontal flex list keeps navigation compact on wider screens. */
+nav ul {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+/* WHY: Clear navigation links are easy to tap and do not show default underlines. */
+nav a {
+  border-radius: 999px;
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  text-decoration: none;
+}
+
+/* WHY: A subtle background helps users see which navigation item they are hovering. */
+nav a:hover,
+nav a:focus-visible {
+  background: rgb(255 255 255 / 14%);
+}
+
+/* ---------- Hero & buttons ---------- */
+
+/* WHY: The hero gives the café introduction room and a distinct warm background. */
+.hero {
+  background: linear-gradient(135deg, var(--latte), var(--cream));
+  padding: clamp(3rem, 8vw, 7rem) 1.25rem;
+  text-align: center;
+}
+
+/* WHY: Constraining hero text keeps its lines comfortable to read. */
+.hero > * {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 760px;
+}
+
+/* WHY: Hero paragraphs get space and a readable size beneath the main heading. */
+.hero p {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin-top: 1rem;
+}
+
+/* WHY: Buttons use a high contrast fill and rounded shape to make actions stand out. */
+button,
+.button,
+.btn,
+input[type="submit"] {
+  background: var(--copper);
+  border: 0;
+  border-radius: 999px;
+  color: var(--white);
+  cursor: pointer;
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem;
+  text-decoration: none;
+}
+
+/* WHY: Hover and keyboard focus feedback make buttons easier to use. */
+button:hover,
+.button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+button:focus-visible,
+.button:focus-visible,
+.btn:focus-visible,
+input[type="submit"]:focus-visible {
+  background: var(--brown);
+}
+
+/* ---------- Main sections ---------- */
+
+/* WHY: Consistent section spacing separates the page's main topics. */
+main > section {
+  margin-inline: auto;
+  max-width: 1120px;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem;
+}
+
+/* WHY: Paragraphs use muted text and spacing to distinguish supporting copy. */
+main section p {
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+/* ---------- PART 8: Cards (grid) ---------- */
+
+/* WHY: An adaptive grid fits as many café cards as the screen can comfortably hold. */
+.card-grid,
+.cards,
+.menu-items {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+/* WHY: Cards get a clean surface and padding to separate each item from the page. */
+.card,
+.menu-card,
+article {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+/* WHY: Card images fill their space without stretching out of shape. */
+.card img,
+.menu-card img,
+article img {
+  border-radius: calc(var(--radius) - 4px);
+  display: block;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* ---------- PART 5 & 9: Card box model + badge ---------- */
+
+/* WHY: Card contents stack with consistent gaps and avoid overflow. */
+.card,
+.menu-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* WHY: A compact badge can highlight popular items or special offers. */
+.badge,
+.tag {
+  background: var(--copper);
+  border-radius: 999px;
+  color: var(--white);
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+}
+
+/* ---------- PART 6: Menu table ---------- */
+
+/* WHY: The menu table spans its container and keeps rows easy to compare. */
+table {
+  border-collapse: collapse;
+  margin-block: 1rem;
+  width: 100%;
+}
+
+/* WHY: Cell padding and bottom borders make table data easier to follow. */
+th,
+td {
+  border-bottom: 1px solid var(--latte);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+/* WHY: A tinted header row distinguishes table labels from menu entries. */
+th {
+  background: var(--latte);
+  color: var(--brown-dark);
+}
+
+/* ---------- PART 6: Lists ---------- */
+
+/* WHY: Lists get enough indentation to make their bullet structure clear. */
+main ul,
+main ol {
+  padding-left: 1.4rem;
+}
+
+/* WHY: Space between list items improves readability. */
+main li {
+  margin-block: 0.35rem;
+}
+
+/* ---------- PART 8: Booking form (grid) ---------- */
+
+/* WHY: A grid aligns booking fields neatly and collapses naturally on narrow screens. */
+form {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+/* WHY: Labels and controls stack so each form field is easy to identify. */
+form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+/* WHY: Inputs share a consistent size and visible border for comfortable entry. */
+input,
+select,
+textarea {
+  background: var(--white);
+  border: 1px solid #c9b9a8;
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+
+/* WHY: A strong focus outline helps keyboard users track the active field. */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--copper);
+  outline: 3px solid rgb(185 111 59 / 22%);
+}
+
+/* WHY: Long messages need more vertical space than single-line fields. */
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ---------- Footer ---------- */
+
+/* WHY: The dark footer visually closes the page and keeps its text legible. */
+footer {
+  background: var(--brown-dark);
+  color: var(--white);
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+/* WHY: Footer links retain contrast against the dark background. */
+footer a {
+  color: var(--latte);
+}
+
+/* ---------- PART 10: Responsive design ---------- */
+
+/* WHY: On small screens, the header stacks and navigation stays easy to tap. */
+@media (max-width: 640px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  nav ul {
+    gap: 0.35rem;
+  }
+
+  nav a {
+    padding: 0.45rem 0.6rem;
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.4rem;
+  }
+}
